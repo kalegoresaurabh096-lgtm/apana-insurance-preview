@@ -5,7 +5,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'APANA_VER', '1.1.2' );
+define( 'APANA_VER', '1.1.3' );
 require_once __DIR__ . '/inc/leads.php';
 
 /** Page slug => view key used by the site script (only where they differ). */
