@@ -78,3 +78,10 @@ function apana_view_title( $title ) {
 add_filter( 'pre_get_document_title', 'apana_view_title', 99 );
 add_filter( 'wpseo_title', 'apana_view_title', 99 );
 add_filter( 'wpseo_opengraph_title', 'apana_view_title', 99 );
+
+/* WP Rocket: run the site script straight away (its "delay JS" left forms blank until the visitor moved the mouse). */
+add_filter( 'rocket_delay_js_exclusions', function ( $list ) {
+	$list[] = '/apana-astra-child/assets/apana.js';
+	$list[] = 'APANA_FORMS';
+	return $list;
+} );
