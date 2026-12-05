@@ -1,0 +1,55 @@
+<?php
+/**
+ * Apana Insurance child theme for Astra.
+ * Every page renders with the Apana shell (strip, header, footer, call bar) around its own content.
+ */
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
+define( 'APANA_VER', '1.0.0' );
+
+/** Page slug => view key used by the site script (only where they differ). */
+function apana_view_for( $post ) {
+	$map  = array( 'home' => 'home', 'medicare-plan-review' => 'plan-review', 'privacy-policy' => 'privacy', 'terms-and-conditions' => 'terms' );
+	$slug = $post ? $post->post_name : '';
+	if ( is_front_page() ) { return 'home'; }
+	return isset( $map[ $slug ] ) ? $map[ $slug ] : $slug;
+}
+
+function apana_is_shell() {
+	return is_page() || is_front_page();
+}
+
+add_filter( 'template_include', function ( $template ) {
+	if ( apana_is_shell() ) {
+		$t = get_stylesheet_directory() . '/apana-page.php';
+		if ( file_exists( $t ) ) { return $t; }
+	}
+	return $template;
+}, 99 );
+
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! apana_is_shell() ) { return; }
+	wp_enqueue_style( 'apana-fonts', 'https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap', array(), null );
+	wp_enqueue_style( 'apana', get_stylesheet_directory_uri() . '/assets/apana.css', array(), APANA_VER );
+	wp_enqueue_script( 'apana', get_stylesheet_directory_uri() . '/assets/apana.js', array(), APANA_VER, true );
+}, 20 );
+
+/* Keep Astra's and the block library's global styles off Apana pages so the design renders as built. */
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! apana_is_shell() ) { return; }
+	foreach ( array( 'astra-theme-css', 'astra-addon-css', 'global-styles', 'wp-block-library', 'wp-block-library-theme', 'classic-theme-styles' ) as $h ) {
+		wp_dequeue_style( $h );
+	}
+}, 100 );
+
+add_action( 'wp_head', function () {
+	if ( ! is_front_page() ) { return; }
+	$f = get_stylesheet_directory() . '/parts/schema.json';
+	if ( file_exists( $f ) ) {
+		echo "<script type=\"application/ld+json\">\n" . file_get_contents( $f ) . "\n</script>\n"; // phpcs:ignore
+	}
+}, 5 );
+
+add_action( 'after_setup_theme', function () {
+	add_theme_support( 'title-tag' );
+}, 20 );
