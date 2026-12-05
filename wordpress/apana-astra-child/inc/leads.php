@@ -42,8 +42,8 @@ function apana_form_names() {
 
 function apana_lead_settings() {
 	return wp_parse_args( get_option( 'apana_leads', array() ), array(
-		'email'    => get_option( 'admin_email' ),
-		'sf_oid'   => '',
+		'email'    => '',
+		'sf_oid'   => '00D5e0000011AY0',
 		'sf_debug' => '',
 	) );
 }
@@ -163,7 +163,7 @@ add_action( 'admin_menu', function () {
 		$s = apana_lead_settings();
 		?>
 		<div class="wrap"><h1>Apana leads</h1>
-		<p>Every website form is saved under <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=apana_lead' ) ); ?>">Leads</a>, emailed to the address below, and sent to Salesforce as a Lead when an Org ID is set.</p>
+		<p>Every website form is saved under <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=apana_lead' ) ); ?>">Leads</a>, emailed to the address below if one is set, and sent to Salesforce as a Lead when an Org ID is set.</p>
 		<form method="post"><?php wp_nonce_field( 'apana_leads' ); ?>
 		<table class="form-table">
 		<tr><th><label for="email">Email new leads to</label></th><td><input class="regular-text" id="email" name="email" value="<?php echo esc_attr( $s['email'] ); ?>"><p class="description">Separate several addresses with commas.</p></td></tr>

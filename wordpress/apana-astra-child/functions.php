@@ -5,7 +5,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'APANA_VER', '1.1.0' );
+define( 'APANA_VER', '1.1.1' );
 require_once __DIR__ . '/inc/leads.php';
 
 /** Page slug => view key used by the site script (only where they differ). */
@@ -54,3 +54,14 @@ add_action( 'wp_head', function () {
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
 }, 20 );
+
+/* Old URLs from the previous site: send them to the new pages. */
+add_action( 'template_redirect', function () {
+	if ( ! is_404() ) { return; }
+	$map  = array( 'connect' => '/contact/', 'home-2' => '/', 'about-2' => '/about/', 'articles-2' => '/articles/' );
+	$path = trim( wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ), '/' );
+	if ( isset( $map[ $path ] ) ) {
+		wp_safe_redirect( home_url( $map[ $path ] ), 301 );
+		exit;
+	}
+} );
