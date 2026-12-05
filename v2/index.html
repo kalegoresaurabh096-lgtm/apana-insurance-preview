@@ -875,6 +875,7 @@ a[href^="tel:"],.nb{white-space:nowrap}
 .inline-form .card h2,.article-main .card h2{font-size:clamp(1.6rem,1.35rem + .9vw,1.875rem);line-height:1.12;letter-spacing:-.032em}
 /* Guide forms on phones and tablets match the Home and Contact forms */
 @media (max-width:1020px){.aside .card{gap:20px;padding:clamp(24px,3vw,36px)}}
+#webinars[hidden]{display:none!important}
 /* Webinars */
 .dev-note{font-size:1rem}
 /* Medicare Savings Program table: stays a three-column table on phones */
@@ -1328,7 +1329,7 @@ table.msp-t td{font-variant-numeric:tabular-nums;color:var(--ink)}
             <div class="event"><span class="when">Thu, Jan 28, 2027 </span><div class="what"><h3>Medicare for veterans: how it fits with VA care</h3><span>The Nexus, Boca Raton · 9 seats</span></div><button class="btn btn-secondary btn-sm" type="button" data-scroll-form data-event="s3">RSVP</button></div>
           </div>
         </div>
-        <div class="stack" id="webinars" data-added>
+        <div class="stack" id="webinars" data-added hidden>
           <h2 class="sub-h">Upcoming webinars</h2>
           <p class="notice dev-note"><b>Developer note:</b> on the live site this list and its form choices stay hidden until a webinar has a date. Dates, times and titles come from Chris.</p>
           <div class="events">
@@ -2195,6 +2196,10 @@ window.addEventListener("scroll",onScroll,{passive:true});onScroll();
 var bar=$("#callbar");
 document.addEventListener("focusin",function(e){if(e.target.matches("input:not([type=checkbox]):not([type=radio]),select,textarea"))bar.classList.add("kb")});
 document.addEventListener("focusout",function(){bar.classList.remove("kb")});
+
+/* Webinars are hidden for now. To bring them back: set SHOW_WEBINARS to true and remove "hidden" from the #webinars block on the Seminars page. */
+var SHOW_WEBINARS=false;
+if(!SHOW_WEBINARS){var wb=$("#webinars");if(wb)wb.hidden=true;$$('optgroup[label="Online"]').forEach(function(g){g.parentNode.removeChild(g)});}
 })();
 </script>
 

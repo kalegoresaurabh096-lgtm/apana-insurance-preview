@@ -535,4 +535,8 @@ window.addEventListener("scroll",onScroll,{passive:true});onScroll();
 var bar=$("#callbar");
 document.addEventListener("focusin",function(e){if(e.target.matches("input:not([type=checkbox]):not([type=radio]),select,textarea"))bar.classList.add("kb")});
 document.addEventListener("focusout",function(){bar.classList.remove("kb")});
+
+/* Webinars are hidden for now. To bring them back: set SHOW_WEBINARS to true and remove "hidden" from the #webinars block on the Seminars page. */
+var SHOW_WEBINARS=false;
+if(!SHOW_WEBINARS){var wb=$("#webinars");if(wb)wb.hidden=true;$$('optgroup[label="Online"]').forEach(function(g){g.parentNode.removeChild(g)});}
 })();

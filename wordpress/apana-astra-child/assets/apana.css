@@ -853,6 +853,7 @@ a[href^="tel:"],.nb{white-space:nowrap}
 .inline-form .card h2,.article-main .card h2{font-size:clamp(1.6rem,1.35rem + .9vw,1.875rem);line-height:1.12;letter-spacing:-.032em}
 /* Guide forms on phones and tablets match the Home and Contact forms */
 @media (max-width:1020px){.aside .card{gap:20px;padding:clamp(24px,3vw,36px)}}
+#webinars[hidden]{display:none!important}
 /* Webinars */
 .dev-note{font-size:1rem}
 /* Medicare Savings Program table: stays a three-column table on phones */
