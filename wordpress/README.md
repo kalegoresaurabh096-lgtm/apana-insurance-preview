@@ -10,4 +10,6 @@ Hash links (`#turning-65`) become real addresses (`/turning-65/`); `#plan-review
 
 Tested 2026-12-05: all 22 pages load with no script errors, and home, a guide, contact and privacy render pixel-identical to v2 at 1280 and 390 px wide.
 
-Not done yet: forms still send nothing (Gravity Forms + Salesforce next), redirects from old URLs.
+Forms (1.1.0): every form posts to WordPress (`inc/leads.php`). Each submission is saved under Leads (private), emailed to the office, and sent to Salesforce Web-to-Lead once an Org ID is entered in Settings > Apana leads. A lead assignment rule in Salesforce routes it to the work queue. Hidden fields: page, landing page, referrer, UTM and click IDs, consent yes/no with the exact consent text. Honeypot + per-IP limit against spam. The theme folder is hand-written PHP plus generated `assets/` and `parts/`; `tools/build.js` regenerates only the generated parts.
+
+Not done yet: redirects from old URLs.

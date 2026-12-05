@@ -100,7 +100,7 @@ function closedDays(y){return [observed(y,1,1),observed(y,7,4),observed(y,12,25)
 var CLOSED=closedDays(T.y).concat(closedDays(T.y+1));
 function nextDays(n){var out=[],d=new Date(Date.UTC(T.y,T.m-1,T.d));while(out.length<n){d=new Date(d.getTime()+864e5);var w=d.getUTCDay();if(w>0&&w<6&&CLOSED.indexOf(d.toISOString().slice(0,10))<0)out.push(["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][w]+" "+MONTHS[d.getUTCMonth()].slice(0,3)+" "+d.getUTCDate())}return out}
 function slots(name,list,fid){return "<div class=\"slots\">"+list.map(function(x,i){return "<label class=\"slot\"><input type=\"radio\" name=\""+fid+"-"+name+"\" value=\""+x+"\""+(i===0?" checked":"")+"><span>"+x+"</span></label>"}).join("")+"</div>"}
-function bookStep(fid,first){
+function bookStep(fid,first){var formEl=document.getElementById(fid);
   var w=document.createElement("div");w.className="book";
   w.innerHTML="<h3>Pick a time</h3>"+
     "<fieldset><legend>Day</legend>"+slots("day",nextDays(4),fid)+"</fieldset>"+
@@ -113,11 +113,23 @@ function bookStep(fid,first){
     var pick=function(n){var r=$("input[name=\""+fid+"-"+n+"\"]:checked",w);return r?r.value:""};
     var msg=document.createElement("p");var how={"Phone":"by phone","Zoom":"on Zoom","At our Boca Raton office":"at our Boca Raton office"}[pick("how")]||pick("how");
     msg.innerHTML="<b>You're booked: "+pick("day")+" at "+pick("time")+" Eastern, "+how+".</b> We'll call the day before to confirm.";
+    var em=$("#"+fid+"-bemail",w);sendLead(formEl,"booking",{},{booking_day:pick("day"),booking_time:pick("time")+" Eastern",booking_how:pick("how"),booking_email:em?em.value:""}).catch(function(){});
     w.innerHTML="";w.appendChild(msg);seeIt(msg);
   });
   return w;
 }
 /* PRELAUNCH: after pressing send, the message or thank-you is scrolled into view (it was off screen on phones) */
+/* Sends a form to WordPress: saved as a Lead, emailed to the office, and passed to Salesforce once set up */
+var UTM=(function(){var k="apana_utm",o={};try{o=JSON.parse(sessionStorage.getItem(k)||"{}")}catch(e){}var q=new URLSearchParams(location.search);["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid","fbclid"].forEach(function(n){if(q.get(n))o[n]=q.get(n)});if(!o.landing)o.landing=location.pathname;if(!o.referrer)o.referrer=document.referrer||"";try{sessionStorage.setItem(k,JSON.stringify(o))}catch(e){}return o})();
+function sendLead(form,id,c,extra){
+  var cfg=window.APANA_FORMS||{};if(!cfg.url)return Promise.reject(new Error("no endpoint"));
+  var fd=new FormData();fd.append("action","apana_lead");fd.append("form",id);fd.append("page",location.pathname);
+  $$("input,select,textarea",form).forEach(function(i){if(!i.name||(i.type==="radio"&&!i.checked))return;if(i.type==="checkbox"){if(i.name==="consent"){fd.append("consent",i.checked?"yes":"no");if(i.checked){var t=i.nextElementSibling;fd.append("consent_text",t?t.textContent:"")}}return}fd.append(i.name,i.value)});
+  $$("select",form).forEach(function(s){var o=s.options[s.selectedIndex];if(o)fd.append(s.name+"_label",o.textContent)});
+  Object.keys(UTM).forEach(function(k){fd.append(k,UTM[k])});
+  if(extra)Object.keys(extra).forEach(function(k){fd.append(k,extra[k])});
+  return fetch(cfg.url,{method:"POST",body:fd,credentials:"same-origin"}).then(function(r){return r.json()}).then(function(j){if(!j||!j.success)throw new Error("failed");return j});
+}
 function seeIt(el){setTimeout(function(){var r=el.getBoundingClientRect(),top=$(".site-head").getBoundingClientRect().bottom+16,bot=window.innerHeight-(window.matchMedia("(max-width:1160px)").matches?96:24);if(r.top<top||r.top>bot-60)window.scrollBy({top:r.top-top,behavior:canAnim?"smooth":"auto"})},30)}
 /* PRELAUNCH: the FAQ form needs a phone for "Call me" and an email for "Email me"; switching clears a stale message */
 function askRules(form){
@@ -149,7 +161,7 @@ $$("[data-form]").forEach(function(el){
     "<div class=\"fields\">"+c.fields.map(function(f){return field(f,fid)}).join("")+"</div>"+
     (c.consent===null?"":"<label class=\"consent\"><input type=\"checkbox\" id=\""+fid+"-consent\" name=\"consent\"><span>"+(c.consent||CONSENT)+"</span></label>")+
     "<button class=\"btn btn-primary\" type=\"submit\" id=\""+fid+"-btn\">"+c.btn+"</button>"+
-    "<div class=\"form-done\" role=\"status\" hidden></div>"+
+    "<div class=\"hp\" aria-hidden=\"true\" style=\"position:absolute;left:-9999px\"><label>Leave empty<input type=\"text\" name=\"website\" tabindex=\"-1\" autocomplete=\"off\"></label></div><div class=\"form-done\" role=\"status\" hidden></div>"+
     "<p class=\"fine small\">"+(c.note||"By sending this form you ask a licensed Apana agent to call you. We call within one business day and we do not sell your information. Sending it does not enroll you in a plan. <a href=\"#privacy\">Privacy policy</a>")+"</p></div>"+
     (c.disc===""?"":"<div class=\"legal-note\"><p class=\"fine\">"+(c.disc||DISC)+"</p></div>")+"</form>";
   var form=el.firstChild;
@@ -161,18 +173,20 @@ $$("[data-form]").forEach(function(el){
     var bad=$$("input[required],textarea[required]",form).filter(function(i){return !i.value.trim()}),done=$(".form-done",form);
     done.hidden=false;
     if(bad.length){done.className="form-done";done.textContent="Please fill in "+bad.map(function(i){return i.previousElementSibling.textContent.replace(/\s*\(optional\)/,"").trim().toLowerCase()}).join(", ")+" so an agent can reach you.";bad[0].focus({preventScroll:true});seeIt(done);return}
+    if(form.dataset.sending)return;form.dataset.sending="1";var sbtn=$("button[type=submit]",form);if(sbtn)sbtn.disabled=true;
+    sendLead(form,id,c).then(function(){form.dataset.sending="";if(sbtn)sbtn.disabled=false;showThanks()},function(){form.dataset.sending="";if(sbtn)sbtn.disabled=false;done.className="form-done";done.innerHTML="Sorry, that didn't go through. Please try again or call us at <a href=\"tel:+15619182999\">(561) 918-2999</a>.";seeIt(done)});
+  });
+  function showThanks(){var done=$(".form-done",form);
     var first=(form.elements["name"].value.trim().split(/\s+/)[0]||"").slice(0,30);
     done.className="thanks";done.textContent="";
     var web=form.dataset.web==="1",dn=web?["You're registered.","We'll email your link and remind you the day before."]:c.done;
     var h3=document.createElement("h3");h3.textContent=dn?dn[0]:"Thanks"+(first?", "+first:"")+". A licensed agent will call you within one business day.";
     var p1=document.createElement("p");p1.textContent=dn?dn[1]:"Want to pick a time now? Choose one below, or skip it and we'll call you.";
-    var p2=document.createElement("p");p2.textContent="This is a design preview, so nothing was sent.";
     done.appendChild(h3);done.appendChild(p1);
     if(c.book)done.appendChild(bookStep(fid,first));
-    done.appendChild(p2);
     $$(".fields,.consent,button[type=submit],.req-tag",form).forEach(function(x){x.hidden=true});
     typeset(done);seeIt(done);
-  });
+  }
 });
 
 /* ---- Situation chips ---- */

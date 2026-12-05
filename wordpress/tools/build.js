@@ -63,6 +63,7 @@ rep('location.hash="contact/callback"','location.href=ROUTES["contact"]+"#callba
 rep('/* ---- Medicare year ---- */\n(function(){','/* ---- Medicare year ---- */\n(function(){if(!$("#months"))return;');
 js=js.replace(/\(function\(\)\{\n  var (\w+)=\$\("(#[\w-]+)"\)([^;\n]*);/g,function(m,v){return m+"if(!"+v+")return;"});
 rep('stopped=false,grid=$(".hero-grid");','stopped=false,grid=$(".hero-grid");if(!grid)return;');
+require("./patch_forms.js")(rep);
 // typeset + fixLinks after forms render: add fixLinks call in show
 rep('closeMenus();\n  typeset(document.body);','closeMenus();fixLinks(document);\n  typeset(document.body);');
 // theme files
