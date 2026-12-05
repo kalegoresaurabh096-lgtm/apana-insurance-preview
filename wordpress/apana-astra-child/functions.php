@@ -5,7 +5,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'APANA_VER', '1.1.1' );
+define( 'APANA_VER', '1.1.2' );
 require_once __DIR__ . '/inc/leads.php';
 
 /** Page slug => view key used by the site script (only where they differ). */
@@ -65,3 +65,16 @@ add_action( 'template_redirect', function () {
 		exit;
 	}
 } );
+
+/* Page <title> = the view's data-title (same as the browser shows after the JS runs). */
+function apana_view_title( $title ) {
+	if ( ! is_singular( 'page' ) && ! is_front_page() ) { return $title; }
+	$post = get_queried_object();
+	if ( $post && isset( $post->post_content ) && preg_match( '/data-title="([^"]+)"/', $post->post_content, $m ) ) {
+		return html_entity_decode( $m[1], ENT_QUOTES ) . ' | Apana Insurance';
+	}
+	return $title;
+}
+add_filter( 'pre_get_document_title', 'apana_view_title', 99 );
+add_filter( 'wpseo_title', 'apana_view_title', 99 );
+add_filter( 'wpseo_opengraph_title', 'apana_view_title', 99 );
