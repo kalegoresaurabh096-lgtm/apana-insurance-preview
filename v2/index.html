@@ -875,6 +875,7 @@ a[href^="tel:"],.nb{white-space:nowrap}
 .inline-form .card h2,.article-main .card h2{font-size:clamp(1.6rem,1.35rem + .9vw,1.875rem);line-height:1.12;letter-spacing:-.032em}
 /* Guide forms on phones and tablets match the Home and Contact forms */
 @media (max-width:1020px){.aside .card{gap:20px;padding:clamp(24px,3vw,36px)}}
+#webinars[hidden]{display:none!important}
 /* Webinars */
 .dev-note{font-size:1rem}
 /* Medicare Savings Program table: stays a three-column table on phones */
@@ -1283,7 +1284,7 @@ table.msp-t td{font-variant-numeric:tabular-nums;color:var(--ink)}
     <div class="head"><p class="eyebrow">The team</p><h2>The licensed agents you'll talk to.</h2><p>Every agent's Florida license and National Producer Number is listed under their name.</p></div>
     <div class="team">
       <div class="member"><img data-photo="founder" alt="Christopher Apana" width="450" height="450"><b>Christopher Apana</b><span>Founder</span><span>FL license W197973 · NPN 17317513</span></div>
-      <div class="member" data-added><div class="member-ph" aria-hidden="true"><span class="ph">[photo]</span></div><b><span class="ph">[Second agent's name]</span></b><span><span class="ph">[Role]</span></span><span>FL license <span class="ph">[number]</span> · NPN <span class="ph">[number]</span></span></div>
+      <div class="member"><img src="img/aaron-apana.jpg" alt="Aaron Gonzalez" width="450" height="450" loading="lazy"><b>Aaron Gonzalez</b><span>Licensed agent</span><span>FL license W955369 · NPN 20628036</span></div>
     </div>
   </div></section>
 
@@ -1300,7 +1301,7 @@ table.msp-t td{font-variant-numeric:tabular-nums;color:var(--ink)}
       <tr><th scope="row">Phone</th><td><a class="nb tel" href="tel:+15619182999">(561) 918-2999</a></td></tr>
       <tr><th scope="row">Founded</th><td>2020</td></tr>
       <tr><th scope="row">Agency license</th><td>L121927 (Florida)</td></tr>
-      <tr data-added><th scope="row">Towns we serve</th><td><span class="ph">[Towns in Broward and Palm Beach, from Chris]</span></td></tr>
+      <tr data-added><th scope="row">Towns we serve</th><td>To be determined</td></tr>
       <tr><th scope="row">Also licensed in</th><td>Arizona, Georgia, Indiana, Maryland, New Jersey, New York, North Carolina, Ohio, Oregon, Pennsylvania, South Carolina, Tennessee, Texas and Virginia</td></tr>
       <tr><th scope="row">Organizations represented (2027)</th><td>12 for Medicare Advantage, offering 83 plans. 6 for Medicare Part&nbsp;D, offering 11 plans.</td></tr>
       <tr><th scope="row">Google rating</th><td><a href="https://share.google/0rHGawqTmPoTBNiZ1" target="_blank" rel="noopener">5.0 from 87 reviews on Google</a></td></tr>
@@ -1323,17 +1324,17 @@ table.msp-t td{font-variant-numeric:tabular-nums;color:var(--ink)}
         <div class="stack">
           <h2 class="sub-h">Upcoming seminars</h2>
           <div class="events">
-            <div class="event"><span class="when">Thu, Jan 14, 2027 <span class="nb">· <span class="ph">[time]</span></span></span><div class="what"><h3>Medicare 101: the parts, the windows and the costs</h3><span>The Nexus, Boca Raton · 9 seats</span></div><button class="btn btn-secondary btn-sm" type="button" data-scroll-form data-event="s1">RSVP</button></div>
-            <div class="event"><span class="when">Thu, Jan 21, 2027 <span class="nb">· <span class="ph">[time]</span></span></span><div class="what"><h3>Turning 65 this year: your first Medicare decisions</h3><span>The Nexus, Boca Raton · 9 seats</span></div><button class="btn btn-secondary btn-sm" type="button" data-scroll-form data-event="s2">RSVP</button></div>
-            <div class="event"><span class="when">Thu, Jan 28, 2027 <span class="nb">· <span class="ph">[time]</span></span></span><div class="what"><h3>Medicare for veterans: how it fits with VA care</h3><span>The Nexus, Boca Raton · 9 seats</span></div><button class="btn btn-secondary btn-sm" type="button" data-scroll-form data-event="s3">RSVP</button></div>
+            <div class="event"><span class="when">Thu, Jan 14, 2027 </span><div class="what"><h3>Medicare 101: the parts, the windows and the costs</h3><span>The Nexus, Boca Raton · 9 seats</span></div><button class="btn btn-secondary btn-sm" type="button" data-scroll-form data-event="s1">RSVP</button></div>
+            <div class="event"><span class="when">Thu, Jan 21, 2027 </span><div class="what"><h3>Turning 65 this year: your first Medicare decisions</h3><span>The Nexus, Boca Raton · 9 seats</span></div><button class="btn btn-secondary btn-sm" type="button" data-scroll-form data-event="s2">RSVP</button></div>
+            <div class="event"><span class="when">Thu, Jan 28, 2027 </span><div class="what"><h3>Medicare for veterans: how it fits with VA care</h3><span>The Nexus, Boca Raton · 9 seats</span></div><button class="btn btn-secondary btn-sm" type="button" data-scroll-form data-event="s3">RSVP</button></div>
           </div>
         </div>
-        <div class="stack" id="webinars" data-added>
+        <div class="stack" id="webinars" data-added hidden>
           <h2 class="sub-h">Upcoming webinars</h2>
           <p class="notice dev-note"><b>Developer note:</b> on the live site this list and its form choices stay hidden until a webinar has a date. Dates, times and titles come from Chris.</p>
           <div class="events">
-            <div class="event"><span class="when"><span class="ph">[date]</span> <span class="nb">· <span class="ph">[time]</span> Eastern</span></span><div class="what"><h3><span class="ph">[Webinar title]</span></h3><span>Online, on Zoom</span></div><button class="btn btn-secondary btn-sm" type="button" data-scroll-form data-event="w1">RSVP</button></div>
-            <div class="event"><span class="when"><span class="ph">[date]</span> <span class="nb">· <span class="ph">[time]</span> Eastern</span></span><div class="what"><h3><span class="ph">[Webinar title]</span></h3><span>Online, on Zoom</span></div><button class="btn btn-secondary btn-sm" type="button" data-scroll-form data-event="w2">RSVP</button></div>
+            <div class="event"><span class="when">Date to be determined</span><div class="what"><h3>Topic to be determined</h3><span>Online, on Zoom</span></div><button class="btn btn-secondary btn-sm" type="button" data-scroll-form data-event="w1">RSVP</button></div>
+            <div class="event"><span class="when">Date to be determined</span><div class="what"><h3>Topic to be determined</h3><span>Online, on Zoom</span></div><button class="btn btn-secondary btn-sm" type="button" data-scroll-form data-event="w2">RSVP</button></div>
           </div>
         </div>
         <div class="stack">
@@ -1361,7 +1362,7 @@ table.msp-t td{font-variant-numeric:tabular-nums;color:var(--ink)}
         <li><b>You invite, we teach.</b> Your organization tells its own members about the session. We never ask for a resident or employee list, and anyone who wants a follow-up asks for it themselves.</li>
         <li><b>Education only.</b> No plan-specific benefits are discussed and no enrollment forms are collected.</li>
         <li><b>No money changes hands.</b> We don't charge to present, and we don't pay to be invited.</li>
-        <li><b>Where and how many.</b> We travel within <span class="ph">[distance]</span> of Boca Raton, for groups of <span class="ph">[number]</span> or more.</li>
+        <li><b>Where and how many.</b> We travel within 30 miles of Boca Raton, for groups of five or more employees.</li>
       </ul>
     </div>
     <div data-form="host"></div>
@@ -1458,7 +1459,7 @@ table.msp-t td{font-variant-numeric:tabular-nums;color:var(--ink)}
           <li>We never discuss them during a Medicare appointment. If you raise one there, we set up a separate appointment for another day.</li>
           <li>You don't have to buy anything, and you can stop the conversation at any time.</li>
         </ul>
-        <p class="byline">These products are not Medicare plans and are not connected with or endorsed by the U.S. government or the federal Medicare program. Policies are issued by the insurance companies that underwrite them, and benefits, limitations, exclusions and availability vary by company and policy. <span class="ph">[Companies Apana represents for these products, and the licenses that apply]</span></p>
+        <p class="byline">These products are not Medicare plans and are not connected with or endorsed by the U.S. government or the federal Medicare program. Policies are issued by the insurance companies that underwrite them, and benefits, limitations, exclusions and availability vary by company and policy. Companies Apana represents for these products: to be determined.</p>
       </section>
     </div>
     <aside class="aside"><div data-form="other"></div></aside>
@@ -1521,10 +1522,10 @@ table.msp-t td{font-variant-numeric:tabular-nums;color:var(--ink)}
         <h2>Our duty to you</h2>
         <ul class="bullets">
           <li>Florida law requires us to act in your best interest when we recommend an annuity. We review your income, savings, needs and goals first, and we'll tell you if an annuity doesn't fit.</li>
-          <li>If you buy an annuity through us, the insurance company pays us a commission. It doesn't come out of the money you put in, and we'll tell you how we're paid before you decide. <span class="ph">[Confirm commission wording]</span></li>
-          <li>We don't give investment, tax or legal advice. Please talk with your tax advisor about how an annuity fits your situation. <span class="ph">[Confirm]</span></li>
+          <li>If you buy an annuity through us, the insurance company pays us a commission. It doesn't come out of the money you put in, and we'll tell you how we're paid before you decide.</li>
+          <li>We don't give investment, tax or legal advice. Please talk with your tax advisor about how an annuity fits your situation.</li>
         </ul>
-        <p class="byline">Annuities are insurance contracts, not bank deposits, and are not FDIC insured. Guarantees depend on the claims-paying ability of the issuing insurance company. Most annuities have surrender charges for withdrawals above the contract's limits in early years. Not connected with or endorsed by the U.S. government or the federal Medicare program. <span class="ph">[Annuity companies Apana represents]</span></p>
+        <p class="byline">Annuities are insurance contracts, not bank deposits, and are not FDIC insured. Guarantees depend on the claims-paying ability of the issuing insurance company. Most annuities have surrender charges for withdrawals above the contract's limits in early years. Not connected with or endorsed by the U.S. government or the federal Medicare program. Annuity companies Apana represents: to be determined.</p>
       </section>
     </div>
     <aside class="aside"><div data-form="annuity"></div></aside>
@@ -1574,7 +1575,7 @@ table.msp-t td{font-variant-numeric:tabular-nums;color:var(--ink)}
           <li><h3>You decide</h3><p>There's no cost for the review and no obligation to change anything.</p></li>
         </ol>
       </div>
-      <p class="byline" data-added>We serve <span class="ph">[towns in Broward and Palm Beach, from Chris]</span>.</p>
+      <p class="byline" data-added>Towns we serve: to be determined.</p>
     </div>
     <div data-form="contact" id="callback"></div>
   </div></section>
@@ -1589,7 +1590,7 @@ table.msp-t td{font-variant-numeric:tabular-nums;color:var(--ink)}
       <div class="cc-card"><h3>Update my profile</h3><p>Your Medicare profile is private to you. Your licensed agent sends you your own link to it.</p><button class="link-cta cc-go" type="button" data-cc="profile"><b>Send me my link <span class="arrow">→</span></b></button><span class="cc-does">Opens the call-back form on this page</span></div>
       <div class="cc-card"><h3>Book my annual review</h3><p>We check your plan against your doctors and prescriptions. Phone, Zoom or in person, <span id="cc-when">by December 7</span>.</p><button class="link-cta cc-go" type="button" data-cc="review"><b>Book a time <span class="arrow">→</span></b></button><span class="cc-does">Opens the call-back form on this page</span></div>
       <div class="cc-card"><h3>A bill or a denial</h3><p>Call us before you pay a bill you don't understand or give up on a claim.</p><a class="link-cta" href="tel:+15619182999"><b>Call (561) 918-2999 <span class="arrow">→</span></b></a><span class="cc-does">Dials our office</span></div>
-      <div class="cc-card"><h3>Leave us a review</h3><p>Tell others what working with us was like. It helps your neighbors find a local agent.</p><a class="link-cta" href="https://share.google/0rHGawqTmPoTBNiZ1" target="_blank" rel="noopener"><b>Write a Google review <span class="arrow">→</span></b></a><span class="cc-does">Opens Google in a new tab <span class="ph">[swap in Google's own review link]</span></span></div>
+      <div class="cc-card"><h3>Leave us a review</h3><p>Tell others what working with us was like. It helps your neighbors find a local agent.</p><a class="link-cta" href="https://share.google/0rHGawqTmPoTBNiZ1" target="_blank" rel="noopener"><b>Write a Google review <span class="arrow">→</span></b></a><span class="cc-does">Opens Google in a new tab</span></div>
     </div>
   </div></section>
 </main>
@@ -2055,7 +2056,7 @@ var GUIDES={
     sec:[
       {h:"Dental, vision and hearing",id:"dental-vision-hearing",ways:[["What Medicare pays","Original Medicare doesn't cover routine dental care, eye exams for glasses, or hearing aids. It covers some dental care tied to certain medical treatment, one pair of glasses after cataract surgery, and hearing exams your doctor orders to diagnose a problem."],["Medicare Advantage","Many plans include dental, vision and hearing benefits. What they cover varies a lot, so we check the details."],["A separate dental, vision and hearing plan","Pays toward cleanings, fillings, glasses and hearing aids, usually with waiting periods and yearly limits."],["Medicaid","If you qualify, Florida Medicaid may help with some dental services. <a href=\"#medicare-and-medicaid\">See Medicare and Medicaid.</a>"],["Paying as you go","Discount programs, dental schools and community clinics can cost less than a plan if you need little care."]]},
       {h:"Long-term care",id:"long-term-care",ways:[["What Medicare pays","Up to 100 days of skilled nursing care in a benefit period, after a qualifying hospital stay. Days 21 to 100 cost $222 a day in 2027. It also covers hospice and some part-time skilled care at home. It doesn't pay for custodial care, the everyday help with bathing, dressing and eating."],["Medicaid","Florida Medicaid's Long-Term Care program is the main payer of long-term care for people with limited income and savings. It can pay for care at home, in assisted living or in a nursing home."],["VA benefits","Veterans may qualify for VA long-term care, or for Aid and Attendance payments with a VA pension. <a href=\"#veterans\">See the veterans guide.</a>"],["Your own savings","Many people pay for care from savings, income or the sale of a home."],["Long-term care insurance","A separate policy you buy before you need care. It isn't Medicare, so we discuss it only in its own appointment. <a href=\"#other-insurance\">See Other insurance.</a>"]]},
-      {h:"Care outside the U.S.",id:"care-abroad",ways:[["What Medicare pays","Original Medicare generally doesn't pay for care outside the U.S., except in rare situations, such as some emergencies near the Canadian or Mexican border."],["Medicare Supplement","Plans C, D, F, G, M and N pay 80% of emergency care abroad, after a $250 deductible, up to a $50,000 lifetime limit. <a href=\"#medicare-supplement/chart\">See the chart.</a>"],["Medicare Advantage","Some plans cover emergency and urgent care worldwide. Check before you travel."],["Travel medical insurance","A short-term policy for a trip. <span class=\"ph\">[Confirm: Apana does not sell travel medical insurance]</span>"]]}],
+      {h:"Care outside the U.S.",id:"care-abroad",ways:[["What Medicare pays","Original Medicare generally doesn't pay for care outside the U.S., except in rare situations, such as some emergencies near the Canadian or Mexican border."],["Medicare Supplement","Plans C, D, F, G, M and N pay 80% of emergency care abroad, after a $250 deductible, up to a $50,000 lifetime limit. <a href=\"#medicare-supplement/chart\">See the chart.</a>"],["Medicare Advantage","Some plans cover emergency and urgent care worldwide. Check before you travel."],["Travel medical insurance","A short-term policy for a trip."]]}],
     check:["Check what your current plan covers for dental, vision and hearing","Talk with family about how you'd pay for long-term care","Check your coverage before any trip abroad","Ask us to compare plans with the extras you need"]},
   "working-past-65":{t:"Working past 65",btn:"Check my timing",h:"Working past 65? When to start Medicare and when to wait.",
     lede:"If you or your spouse are still working at 65, you may not need all of Medicare yet. The answer depends mostly on the size of the employer behind your health plan.",
@@ -2195,6 +2196,10 @@ window.addEventListener("scroll",onScroll,{passive:true});onScroll();
 var bar=$("#callbar");
 document.addEventListener("focusin",function(e){if(e.target.matches("input:not([type=checkbox]):not([type=radio]),select,textarea"))bar.classList.add("kb")});
 document.addEventListener("focusout",function(){bar.classList.remove("kb")});
+
+/* Webinars are hidden for now. To bring them back: set SHOW_WEBINARS to true and remove "hidden" from the #webinars block on the Seminars page. */
+var SHOW_WEBINARS=false;
+if(!SHOW_WEBINARS){var wb=$("#webinars");if(wb)wb.hidden=true;$$('optgroup[label="Online"]').forEach(function(g){g.parentNode.removeChild(g)});}
 })();
 </script>
 

@@ -1,0 +1,6 @@
+{"@context":"https://schema.org","@type":"InsuranceAgency","name":"Apana Insurance, Inc.","url":"https://www.apanainsurance.com/","telephone":"+1-561-918-2999","email":"info@apanainsurance.com",
+"address":{"@type":"PostalAddress","streetAddress":"20283 State Road 7, Suite 400","addressLocality":"Boca Raton","addressRegion":"FL","postalCode":"33498","addressCountry":"US"},
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"17:00"}],
+"areaServed":[{"@type":"AdministrativeArea","name":"Broward County, Florida"},{"@type":"AdministrativeArea","name":"Palm Beach County, Florida"}],
+"founder":{"@type":"Person","name":"Christopher Apana"},"foundingDate":"2020",
+"sameAs":["https://m.facebook.com/apanainsurance/","https://www.linkedin.com/company/apanainsurance","https://www.bbb.org/us/fl/boca-raton/profile/medicare-advantage/apana-insurance-inc-0633-92032430/customer-reviews"]}
