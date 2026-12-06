@@ -16,14 +16,15 @@ function daysLeft(t,m,d){return Math.round((utc(t.y,m,d)-utc(t.y,t.m,t.d))/864e5
 function enrollment(t){
   var k=t.m*100+t.d;
   /* PRELAUNCH 4: the strip opens with "Already on Medicare?"; no countdown January to March; "Last day" on December 7 */
-  if(k>=1015&&k<=1207){var n=daysLeft(t,12,7);return {lead:"Already on Medicare?",msg:n===1?"Last day of Annual Enrollment to change your "+(t.y+1)+" plan.":"Annual Enrollment is open. "+n+" days left to change your "+(t.y+1)+" plan.",cta:"Get a free plan review",href:"#plan-review",now:"<b>Annual Enrollment is open</b> until December 7."}}
-  if(k>=1208){return {lead:"Already on Medicare?",msg:"Annual Enrollment has closed. Medicare Advantage Open Enrollment starts January 1.",cta:"Get a free plan review",href:"#plan-review",now:"Annual Enrollment has closed. <b>Medicare Advantage Open Enrollment starts January 1.</b>"}}
-  if(k<=331){return {lead:"Already on Medicare?",msg:"Medicare Advantage Open Enrollment runs until March 31.",cta:"Get a free plan review",href:"#plan-review",now:"<b>Medicare Advantage Open Enrollment is open</b> until March 31."}}
-  return {lead:"Turning 65 this year?",msg:"Your sign-up window opens three months before your birthday month.",cta:"Read the Turning 65 guide",href:"#turning-65",now:"The next window, <b>Annual Enrollment, opens October 15.</b>"};
+  if(k>=1015&&k<=1207){var n=daysLeft(t,12,7);return {lead:"Already on Medicare?",msg:n===1?"Last day of Annual Enrollment to change your "+(t.y+1)+" plan.":"Annual Enrollment is open. "+n+" days left to change your "+(t.y+1)+" plan.",short:n===1?"Today is the last day to switch plans.":"Annual Enrollment ends Dec 7.",cta:"Get a free plan review",href:"#plan-review",now:"<b>Annual Enrollment is open</b> until December 7."}}
+  if(k>=1208){return {lead:"Already on Medicare?",msg:"Annual Enrollment has closed. Medicare Advantage Open Enrollment starts January 1.",short:"Next window opens January 1.",cta:"Get a free plan review",href:"#plan-review",now:"Annual Enrollment has closed. <b>Medicare Advantage Open Enrollment starts January 1.</b>"}}
+  if(k<=331){return {lead:"Already on Medicare?",msg:"Medicare Advantage Open Enrollment runs until March 31.",short:"Open Enrollment ends March 31.",cta:"Get a free plan review",href:"#plan-review",now:"<b>Medicare Advantage Open Enrollment is open</b> until March 31."}}
+  return {lead:"Turning 65 this year?",msg:"Your sign-up window opens three months before your birthday month.",short:"Turning 65? Plan ahead.",cta:"Read the Turning 65 guide",href:"#turning-65",now:"The next window, <b>Annual Enrollment, opens October 15.</b>"};
 }
 var T=nyToday(), E=enrollment(T);
 /* The dot and the first words never wrap apart (the dot used to sit alone on its own row) */
-$("#strip-msg").innerHTML="<span class=\"strip-lead\"><span class=\"pulse\" aria-hidden=\"true\"></span>"+E.lead+"</span> "+E.msg;
+/* Spacing audit 6: a short version (about 40 characters) on phones keeps the strip to two lines */
+$("#strip-msg").innerHTML="<span class=\"strip-full\"><span class=\"strip-lead\"><span class=\"pulse\" aria-hidden=\"true\"></span>"+E.lead+"</span> "+E.msg+"</span><span class=\"strip-short\"><span class=\"pulse\" aria-hidden=\"true\"></span>"+E.short+"</span>";
 $("#strip-link").href=E.href; $("#strip-link").firstChild.nodeValue=E.cta+" ";
 $("#yr").textContent=T.y;
 

@@ -925,3 +925,123 @@ table.msp-t td{font-variant-numeric:tabular-nums;color:var(--ink)}
 }
 /* WP: hide Astra/admin-bar clashes */
 body.admin-bar .site-head{top:var(--wp-admin--admin-bar--height,32px)}
+
+/* ===== Spacing fixes from Chris's Dec 5 audit (theme 1.1.5) ===== */
+/* 2. Home hero: submit button above the fold on laptops */
+@media (min-width: 1100px) {
+  /* Owner decision: the chips beside the form already set this select. */
+  .hero .field:has(select[name="situation"]) { display: none; }
+}
+@media (min-width: 1100px) and (max-height: 900px) {
+  .hero > .wrap { padding-block-start: clamp(24px, 2.6vw, 40px); }
+  .hero .card { padding: 28px; gap: 16px; }
+  .hero .fields { row-gap: 12px; }
+  .hero .field { gap: 6px; }
+  .hero .field input,
+  .hero .field select { min-height: 52px; }
+  .hero .consent { line-height: 1.4; }
+}
+@media (min-width: 1100px) and (max-height: 700px) {
+  .hero > .wrap { padding-block-start: 20px; }
+}
+.card .btn { min-height: 56px; }
+
+/* 3. Interior page head */
+.page-head .wrap { padding-block-start: clamp(40px, 3.9vw, 56px); }
+.page-head h1:not(.mission) {
+  font-size: clamp(2.5rem, 1.3rem + 3vw, 3.75rem);
+  max-width: 24ch;
+}
+@media (max-width: 480px) {
+  .page-head h1:not(.mission) {
+    font-size: min(clamp(2.5rem, 1.3rem + 3vw, 3.75rem), 12.5vw);
+  }
+}
+.page-head + .band { padding-top: clamp(40px, 3.4vw, 48px); }
+
+/* 4. Info cards: stack inside the article column */
+.cards3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(280px, -99900% + 959040px)), 1fr));
+}
+
+/* 5. Line length */
+.article-main p,
+.article-main li { max-width: 54ch; }
+.lede,
+.article-main > .lede { max-width: 50ch; }
+.faq .a { max-width: 54ch; }
+
+/* 7. Contact cards */
+.cc-card .link-cta,
+.cc-go { display: inline-flex; align-items: center; min-height: 44px; }
+.cc-does { font-size: 1rem; }
+
+/* 10. Legal pages: shorter lines, clearer headings */
+.termly-doc { font-size: 1.125rem; }
+.termly-doc p,
+.termly-doc li,
+.termly-doc h2,
+.termly-doc h3 { max-width: 54ch; }
+.termly-doc td p,
+.termly-doc td li,
+.termly-doc th p { max-width: none; }
+.termly-doc h2 { font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem); }
+.termly-doc h3 { font-size: 1.375rem; }
+
+/* 11. Phone call bar: 74px to 68px */
+@media (max-width: 767px) {
+  .callbar .btn { min-height: 48px; }
+}
+
+/* 12. About H1 matches the home H1 (owner decision) */
+.page-head h1.mission { font-size: clamp(2.8rem, 1.2rem + 5.2vw, 5.25rem); }
+@media (max-width: 480px) {
+  .page-head h1.mission { font-size: min(clamp(2.8rem, 1.2rem + 5.2vw, 5.25rem), 14vw); }
+}
+
+/* 14. Card padding */
+.contact-grid .cost { padding: clamp(22px, 2.4vw, 28px); }
+.aside .card { padding: 28px; }
+
+/* 15. Buttons (the 56px primary height is in block 2) */
+.btn-sm { min-height: 48px; }
+
+/* 16. Heading to text gaps */
+.steps.col li { gap: 10px 12px; }
+.event .what { gap: 10px; }
+
+/* 17. Small tap targets */
+.trust a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+@media (max-width: 1160px) {
+  p.links-line a.link-cta { padding-block: 8px; margin-block: 0; }
+  .links-line { row-gap: 0; }
+}
+table.chart th:not(:first-child),
+table.chart td { min-width: 44px; }
+@media (max-width: 641px), (min-width: 1021px) and (max-width: 1103px) {
+  table.chart { min-width: 620px; }
+}
+
+/* 18. Touch screens wider than 1160px */
+@media (pointer: coarse) {
+  .strip a { padding-block: 10px; margin-block: -10px; }
+  .crumbs a { display: inline-block; padding-block: 12px; margin-block: -12px; }
+  a.link-cta { display: inline-block; padding-block: 12px; margin-block: -12px; }
+  .nav a,
+  .nav .navlink { min-height: 44px; }
+}
+
+/* 19. 15px labels */
+@media (max-width: 641px), (min-width: 1021px) and (max-width: 1103px) {
+  .chart-scroll::before { font-size: 1rem; }
+}
+@media (min-width: 642px) and (max-width: 723px), (min-width: 1104px) and (max-width: 1189px) {
+  table.chart { font-size: 1rem; }
+}
+@media (max-width: 420px) {
+  table.msp-t thead th { font-size: 1rem; }
+}
+
+/* 6. Phone announcement strip: short message at 520px and under */
+.strip-short{display:none}
+@media (max-width:520px){.strip-full{display:none}.strip-short{display:inline;font-weight:600}}
