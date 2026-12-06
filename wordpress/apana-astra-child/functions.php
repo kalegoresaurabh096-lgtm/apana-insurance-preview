@@ -5,7 +5,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'APANA_VER', '1.1.5' );
+define( 'APANA_VER', '1.1.6' );
 require_once __DIR__ . '/inc/leads.php';
 
 /** Page slug => view key used by the site script (only where they differ). */
@@ -17,16 +17,25 @@ function apana_view_for( $post ) {
 }
 
 function apana_is_shell() {
-	return is_page() || is_front_page();
+	return is_page() || is_front_page() || apana_is_blog();
+}
+
+/** Posts, post archives, search and 404 use the Apana blog template. */
+function apana_is_blog() {
+	return is_singular( 'post' ) || is_home() || is_archive() || is_search() || is_404();
 }
 
 add_filter( 'template_include', function ( $template ) {
+	if ( apana_is_blog() ) {
+		$t = get_stylesheet_directory() . '/apana-blog.php';
+		if ( file_exists( $t ) ) { return $t; }
+	}
 	if ( apana_is_shell() ) {
 		$t = get_stylesheet_directory() . '/apana-page.php';
 		if ( file_exists( $t ) ) { return $t; }
 	}
 	return $template;
-}, 99 );
+}, 1000 );
 
 add_action( 'wp_enqueue_scripts', function () {
 	if ( ! apana_is_shell() ) { return; }
