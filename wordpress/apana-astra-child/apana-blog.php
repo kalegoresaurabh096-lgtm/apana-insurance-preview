@@ -12,7 +12,7 @@ if ( is_404() ) {
 } elseif ( is_singular() ) {
 	$apana_title = single_post_title( '', false );
 } elseif ( is_search() ) {
-	$apana_title = 'Search results';
+	$apana_title = 'Search results for “' . get_search_query( false ) . '”';
 } elseif ( is_home() ) {
 	$apana_title = 'Articles';
 } else {
@@ -66,10 +66,11 @@ echo file_get_contents( $apana_dir . 'shell-top.html' ); // phpcs:ignore
     <div class="post-grid">
     <?php while ( have_posts() ) : the_post(); ?>
       <article class="cost post-card">
-        <span class="post-date"><?php echo esc_html( get_the_date( 'F j, Y' ) ); ?></span>
+        <?php $apana_is_page = ( 'page' === get_post_type() ); ?>
+        <span class="post-date"><?php echo $apana_is_page ? 'Page' : esc_html( get_the_date( 'F j, Y' ) ); ?></span>
         <h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
-        <p><?php echo esc_html( wp_trim_words( wp_strip_all_tags( get_the_excerpt() ), 26 ) ); ?></p>
-        <a class="link-cta" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1"><b>Read the article <span class="arrow">→</span></b></a>
+        <p><?php echo esc_html( apana_card_excerpt( get_post() ) ); ?></p>
+        <a class="link-cta" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1"><b><?php echo $apana_is_page ? 'Open the page' : 'Read the article'; ?> <span class="arrow">→</span></b></a>
       </article>
     <?php endwhile; ?>
     </div>

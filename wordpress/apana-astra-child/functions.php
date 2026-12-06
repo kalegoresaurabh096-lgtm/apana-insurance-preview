@@ -5,7 +5,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'APANA_VER', '1.1.6' );
+define( 'APANA_VER', '1.1.7' );
 require_once __DIR__ . '/inc/leads.php';
 
 /** Page slug => view key used by the site script (only where they differ). */
@@ -24,6 +24,17 @@ function apana_is_shell() {
 function apana_is_blog() {
 	return is_singular( 'post' ) || is_home() || is_archive() || is_search() || is_404();
 }
+
+/** Card text: a page's lede (pages are Custom HTML, so their auto excerpt is the breadcrumb), else the post excerpt. */
+function apana_card_excerpt( $post ) {
+	if ( 'page' === $post->post_type && preg_match( '/<p class="lede">(.*?)<\/p>/s', $post->post_content, $m ) ) {
+		return wp_trim_words( wp_strip_all_tags( $m[1] ), 26 );
+	}
+	return wp_trim_words( wp_strip_all_tags( get_the_excerpt( $post ) ), 26 );
+}
+
+/* Archive headings read "Medicare Advantage", not "Category: Medicare Advantage". */
+add_filter( 'get_the_archive_title_prefix', '__return_empty_string' );
 
 add_filter( 'template_include', function ( $template ) {
 	if ( apana_is_blog() ) {
