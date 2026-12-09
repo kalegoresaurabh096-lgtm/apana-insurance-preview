@@ -1090,3 +1090,144 @@ table.chart td { min-width: 44px; }
 @media (max-width:389px){.hero [data-form]{min-height:1352px}}
 @media (max-width:379px){.chips .chip-row{min-height:222px}}
 @media (max-width:359px){.hero [data-form]{min-height:1474px}}
+
+/* ==========================================================================
+   Apana Insurance: screen-size fixes, findings 22 to 32
+   Audit date: December 8, 2026. Tested against apana.css version 1.1.7.
+
+   Where it goes: paste at the END of
+   wp-content/themes/apana-astra-child/assets/apana.css
+   so these rules come after the existing ones. Then raise the theme
+   version number and clear the WP Rocket cache.
+
+   Every rule was tested by injecting it into test copies of the live pages.
+   Fix 31 was tested with a mouse pointer, not on a touch screen.
+   Nothing here has been checked on a real phone or tablet yet.
+
+   Full findings and the checks to run after deployment:
+   https://claude.ai/artifact/TbpY98BANNcKtbgqhtLvSv
+   ========================================================================== */
+
+
+/* 22. Announcement strip: keep the short message until the long one fits
+   on one line.
+   Before: strip height jumped 48, 76, 99, 93, 42, 70 px as the window narrowed.
+   After: 42 to 48 px at every width from 466 px up. */
+@media (max-width: 1099px) {
+  .strip-full { display: none; }
+  .strip-short { display: inline; font-weight: 600; }
+}
+
+
+/* 23. Logged-in administrators only: no gap above the header at 600 px and
+   under, where the WordPress admin bar scrolls away.
+   After: header top is 0 px after scrolling at 375, 509 and 600 px. */
+@media (max-width: 600px) {
+  body.admin-bar .site-head { top: 0; }
+}
+
+
+/* 24. Mobile menu: shorter list on phones.
+   OWNER'S CALL: the first rule hides the guide descriptions on phones.
+   Skip it if Chris wants them kept; the second rule is safe either way.
+   Before, at 375 x 667: Contact ended 1,257 px down the menu.
+   After: 842 px. */
+@media (max-width: 600px) {
+  .nav .dd-panel a span { display: none; }
+}
+@media (max-width: 1160px) {
+  .nav > a,
+  .nav .navlink { padding-block: 14px; font-size: 1.3125rem; }
+}
+
+
+/* 26. Medigap plan chart (Medicare Supplement page): make it fit in the two
+   width bands where it overflowed by up to 82 px with no frozen column.
+   After: no overflow at 16 widths sampled across both bands. */
+@media (min-width: 642px) and (max-width: 759px),
+       (min-width: 1104px) and (max-width: 1229px) {
+  .chart-scroll { padding-inline: 10px; }
+  table.chart { min-width: 0; font-size: 1rem; }
+  table.chart th,
+  table.chart td { padding-inline: 3px; }
+  table.chart th:not(:first-child),
+  table.chart td { min-width: 40px; }
+  table.chart tbody th {
+    min-width: 0;
+    width: auto;
+    font-size: 0.9375rem;
+    overflow-wrap: anywhere;
+    padding-right: 6px;
+  }
+}
+
+
+/* 27. Footer disclaimers in two columns on wide screens.
+   Before: lines ran the full 1,200 px, about 150 characters.
+   After, at 1,280 px: about 61 to 68 characters a line; footer height
+   845 px (was 842). */
+@media (min-width: 1000px) {
+  .foot .disclaimer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 56px;
+  }
+}
+
+
+/* 28. Footer, 481 to 599 px: the "Follow" list no longer sits alone beside
+   an empty cell. */
+@media (min-width: 481px) and (max-width: 599px) {
+  .foot-grid > :last-child { grid-column: 1 / -1; }
+  .foot-grid > :last-child ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: 28px;
+  }
+}
+
+
+/* 29. OPTIONAL. Footer on phones: the three short lists in two columns.
+   After, at 375 px: footer 2,132 px tall (was 2,308), no wrapped links. */
+@media (max-width: 480px) {
+  .foot-grid > :nth-child(n+3) ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+}
+
+
+/* 30. Interior page titles on phones: 34 px.
+   Before, at 375 px: 4 to 5 lines, 165 to 206 px tall.
+   After: 3 lines and 105 px on four of the five pages tested. */
+@media (max-width: 480px) {
+  .page-head h1:not(.mission) { font-size: min(2.125rem, 10.6vw); }
+}
+
+
+/* 31. Touch screens: round the last few tap targets up to 44 px.
+   After: strip link 44 px (was 42); call-to-action links 44 px
+   (were 40 to 43). */
+@media (pointer: coarse) {
+  .strip a { padding-block: 11px; margin-block: -11px; }
+  .link-cta,
+  .bigphone,
+  .jump button { min-height: 44px; }
+}
+
+
+/* 32. Very large text on small phones: let the strip link wrap.
+   After, at 320 px with text at 200%: no overflow (was 22 px). */
+@media (max-width: 360px) {
+  .strip a { white-space: normal; }
+}
+
+
+/* Not in this file, because they need markup or script, not CSS:
+   25. Guides button: aria-expanded must match whether the list is showing.
+   33. Breakpoints: fold near-duplicate widths together as rules are touched.
+   34. Clean-up: leftover Beaver Builder classes on the footer disclaimer,
+       footer heading levels, duplicate .disclaimer rules, and a check that
+       page content still shows if apana.js fails to load.
+   See the audit doc linked at the top for each spec. */
