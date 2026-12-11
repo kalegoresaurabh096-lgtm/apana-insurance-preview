@@ -5,8 +5,9 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'APANA_VER', '1.1.9' );
+define( 'APANA_VER', '1.2.0' );
 require_once __DIR__ . '/inc/leads.php';
+require_once __DIR__ . '/inc/seo.php';
 
 /** Page slug => view key used by the site script (only where they differ). */
 function apana_view_for( $post ) {
@@ -63,13 +64,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 }, 100 );
 
-add_action( 'wp_head', function () {
-	if ( ! is_front_page() ) { return; }
-	$f = get_stylesheet_directory() . '/parts/schema.json';
-	if ( file_exists( $f ) ) {
-		echo "<script type=\"application/ld+json\">\n" . file_get_contents( $f ) . "\n</script>\n"; // phpcs:ignore
-	}
-}, 5 );
+/* Schema now lives in Yoast's graph (inc/seo.php); parts/schema.json is kept for reference only. */
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
